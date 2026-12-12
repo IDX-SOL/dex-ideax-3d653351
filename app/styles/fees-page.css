@@ -1,0 +1,164 @@
+/* Fee schedule / comparison tables on /fees (uses .ap-page tokens). */
+
+/* Longer SEO H1 than affiliate — avoid one-word-per-line from 18ch. */
+.ap-page.ex-root .ap-hero .ap-h1 {
+  max-width: 16rem;
+}
+
+@media (min-width: 720px) {
+  .ap-page.ex-root .ap-hero .ap-h1 {
+    max-width: 22rem;
+  }
+}
+
+.ap-page .fp-table-wrap {
+  margin-top: 1.75rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--ap-dark-line);
+  border-radius: 12px;
+}
+
+.ap-page .ap-light .fp-table-wrap {
+  border-color: var(--ap-ink-line);
+}
+
+.ap-page .fp-table {
+  width: 100%;
+  min-width: 28rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.ap-page .fp-table th,
+.ap-page .fp-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--ap-dark-line);
+}
+
+.ap-page .ap-light .fp-table th,
+.ap-page .ap-light .fp-table td {
+  border-bottom-color: var(--ap-ink-line);
+}
+
+.ap-page .fp-table thead th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ap-dark-muted);
+  white-space: nowrap;
+}
+
+.ap-page .ap-light .fp-table thead th {
+  color: var(--ap-ink-muted);
+}
+
+.ap-page .fp-table tbody tr:last-child th,
+.ap-page .fp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ap-page .fp-table td,
+.ap-page .fp-table tbody th {
+  font-weight: 500;
+  color: var(--ap-dark-text);
+}
+
+.ap-page .ap-light .fp-table td,
+.ap-page .ap-light .fp-table tbody th {
+  color: var(--ap-ink);
+}
+
+.ap-page .fp-table td:not(:first-child) {
+  font-variant-numeric: tabular-nums;
+  color: var(--ap-dark-muted);
+}
+
+.ap-page .ap-light .fp-table td:not(:first-child) {
+  color: var(--ap-ink-muted);
+}
+
+.ap-page .fp-table a {
+  color: #34d399;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.ap-page .fp-table a:hover {
+  color: #fff;
+}
+
+.ap-page .ap-light .fp-table a {
+  color: var(--ap-emerald);
+}
+
+.ap-page .ap-light .fp-table a:hover {
+  color: var(--ap-ink);
+}
+
+.ap-page .fp-table-highlight td,
+.ap-page .fp-table-highlight th {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--ap-dark-text);
+}
+
+.ap-page .ap-light .fp-table-highlight td,
+.ap-page .ap-light .fp-table-highlight th {
+  background: rgba(4, 120, 87, 0.08);
+  color: var(--ap-ink);
+}
+
+.ap-page .fp-table-highlight td:not(:first-child) {
+  color: var(--ap-dark-text);
+}
+
+.ap-page .ap-light .fp-table-highlight td:not(:first-child) {
+  color: var(--ap-ink);
+}
+
+.ap-page .fp-subhead {
+  margin: 2.5rem 0 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--ap-dark-text);
+}
+
+.ap-page .ap-light .fp-subhead {
+  color: var(--ap-ink);
+}
+
+.ap-page .fp-subhead + .fp-table-wrap {
+  margin-top: 1rem;
+}
+
+/* Hash target for hero “VIP rates” — land section under sticky header */
+.ap-page #vip-request {
+  scroll-margin-top: calc(var(--idx-scaffold-chrome-h, 52px) + 0.75rem);
+}
+
+/* VIP intro + form: same centered column as FAQ / apply panel */
+.ap-page .fp-vip-block {
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.ap-page .fp-vip-block .ap-section-intro {
+  max-width: none;
+}
+
+.ap-page .fp-vip-block .ap-section-intro .ap-copy {
+  max-width: none;
+}
+
+.ap-page .fp-vip-block .ap-apply-panel {
+  margin-top: 1.75rem;
+  margin-inline: 0;
+  max-width: none;
+}

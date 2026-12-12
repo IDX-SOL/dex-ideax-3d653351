@@ -3,12 +3,15 @@ export const TOOLS_SITE_URL = "https://tools.idxsolana.io";
 export const DOCS_URL = "https://docs.idxsolana.io";
 export const DOCS_EXCHANGE_URL = `${DOCS_URL}/idx-exchange`;
 export const DOCS_EXCHANGE_API_URL = `${DOCS_URL}/idx-exchange/api`;
+export const DOCS_EXCHANGE_DEMO_URL = `${DOCS_URL}/idx-exchange/demo-account`;
 export const LAUNCHLAB_URL = `${SITE_URL}/idx-launchlab`;
 
 export const FUTURES_URL = "/futures";
 export const SWAP_URL = "/swap";
 export const MARKETS_URL = "/markets";
 export const AFFILIATE_URL = "/rewards/affiliate";
+export const AFFILIATE_PROGRAM_URL = "/affiliate-program";
+export const FEES_URL = "/fees";
 export const API_KEYS_URL = "/portfolio/api-key";
 export const BOT_URL = "/ai-futures-bot";
 

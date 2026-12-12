@@ -19,9 +19,9 @@ import {
   MainNavItem as MainNavItemType,
 } from "@orderly.network/ui-scaffold";
 import { IdxHeaderBar } from "@/components/IdxHeaderBar";
-import { ExchangeMarketingFooter } from "@/components/exchange-home/ExchangeMarketingFooter";
 import { IdxScaffoldFooter } from "@/components/IdxScaffoldFooter";
-import { OrderlyActiveIcon, OrderlyIcon } from "../components/icons/orderly";
+import { ExchangeMarketingFooter } from "@/components/exchange-home/ExchangeMarketingFooter";
+import { DOCS_EXCHANGE_URL } from "@/config/exchange/urls";
 import { withBasePath } from "./base-path";
 import {
   getRuntimeConfig,
@@ -29,7 +29,6 @@ import {
   getRuntimeConfigNumber,
 } from "./runtime-config";
 import { CHART_THEME_OVERRIDES } from "./trading-chart-defaults";
-import { DOCS_EXCHANGE_URL } from "@/config/exchange/urls";
 
 interface MainNavItem {
   name: string;
@@ -326,19 +325,11 @@ export const useOrderlyConfig = () => {
     };
 
     if (getRuntimeConfigBoolean("VITE_ENABLE_CAMPAIGNS")) {
+      // Keep campaigns entry on-site only — no external Orderly staking/campaign URLs.
       mainNavProps.campaigns = {
-        name: "$ORDER",
+        name: "Rewards",
         href: "/rewards",
-        children: [
-          {
-            name: t("extend.staking"),
-            href: "https://app.orderly.network/staking",
-            description: t("extend.staking.description"),
-            icon: <OrderlyIcon size={14} />,
-            activeIcon: <OrderlyActiveIcon size={14} />,
-            target: "_blank",
-          },
-        ],
+        children: [],
       };
     }
 
@@ -366,9 +357,7 @@ export const useOrderlyConfig = () => {
       trailing: null,
     };
 
-    const exchangeFooter = (
-      <IdxScaffoldFooter {...exchangeFooterProps} />
-    );
+    const exchangeFooter = <IdxScaffoldFooter {...exchangeFooterProps} />;
     const marketingFooter = <ExchangeMarketingFooter />;
 
     return {
@@ -425,8 +414,7 @@ export const useOrderlyConfig = () => {
           // ref
           refLink:
             typeof window !== "undefined" ? window.location.origin : undefined,
-          refSlogan:
-            getRuntimeConfig("VITE_ORDERLY_BROKER_NAME") || "Orderly Network",
+          refSlogan: getRuntimeConfig("VITE_ORDERLY_BROKER_NAME") || "IDX",
         },
       },
     };

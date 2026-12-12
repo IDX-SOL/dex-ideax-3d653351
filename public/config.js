@@ -43,5 +43,7 @@ window.__RUNTIME_CONFIG__ = {
   "VITE_SYMBOL_LIST": "",
   "VITE_RESTRICTED_REGIONS": "",
   "VITE_WHITELISTED_IPS": "",
-  "VITE_FUTURES_BOT_API": "http://127.0.0.1:8787"
+  "VITE_FUTURES_BOT_API": "http://127.0.0.1:8787",
+  "VITE_DEX_INQUIRY_API_URL": "https://apiautobot.idxsolana.io",
+  "VITE_TURNSTILE_SITE_KEY": "0x4AAAAAAGslziVJCrX7oSHs"
 };

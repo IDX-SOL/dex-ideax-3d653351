@@ -6,7 +6,7 @@ import MarketsSnapshot from "@/components/exchange-home/MarketsSnapshot";
 import NewListingsStack from "@/components/exchange-home/NewListingsStack";
 import { TICKER, tickerIcon, tickerIconWebp } from "@/config/exchange/ticker";
 import {
-  AFFILIATE_URL,
+  AFFILIATE_PROGRAM_URL,
   API_KEYS_URL,
   DOCS_EXCHANGE_API_URL,
   FUTURES_URL,
@@ -458,7 +458,7 @@ export default function ExchangeHomePage() {
         <section className="ex-section ex-section-refer" id="refer">
           <div className="ex-wrap ex-refer">
             <header className="ex-refer-intro">
-              <p className="ex-kicker">Referral</p>
+              <p className="ex-kicker">Affiliate</p>
               <h2 className="ex-h2 ex-h2-sm">
                 Invite traders. Earn on volume.
               </h2>
@@ -466,11 +466,15 @@ export default function ExchangeHomePage() {
                 They get fee rebates. You earn when they trade.
               </p>
               <p className="ex-copy ex-refer-note">
-                Bind a code on IDX to start.
+                Open the affiliate program to learn how it works and get
+                started.
               </p>
               <div className="ex-actions">
-                <Link className="ex-btn ex-btn-primary" to={AFFILIATE_URL}>
-                  Invite &amp; earn
+                <Link
+                  className="ex-btn ex-btn-primary"
+                  to={AFFILIATE_PROGRAM_URL}
+                >
+                  Affiliate
                 </Link>
               </div>
             </header>

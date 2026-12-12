@@ -16,6 +16,10 @@ const HomeIndex = lazy(() => import("./pages/home/Index"));
 const MarketingHomeLayout = lazy(
   () => import("./pages/home/MarketingHomeLayout"),
 );
+const FeesIndex = lazy(() => import("./pages/fees/Index"));
+const AffiliateProgramIndex = lazy(
+  () => import("./pages/affiliate-program/Index"),
+);
 const FuturesIndex = lazy(() => import("./pages/futures/Index"));
 const PerpLayout = lazy(() => import("./pages/perp/Layout"));
 const PerpIndex = lazy(() => import("./pages/perp/Index"));
@@ -97,7 +101,11 @@ const router = createBrowserRouter(
       children: [
         {
           element: <MarketingHomeLayout />,
-          children: [{ index: true, element: <HomeIndex /> }],
+          children: [
+            { index: true, element: <HomeIndex /> },
+            { path: "fees", element: <FeesIndex /> },
+            { path: "affiliate-program", element: <AffiliateProgramIndex /> },
+          ],
         },
         {
           element: <PerpLayout />,

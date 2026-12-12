@@ -269,12 +269,14 @@ button.ex-btn {
   background: transparent;
 }
 
-.ex-btn-primary {
+.ex-btn-primary,
+button.ex-btn.ex-btn-primary {
   background: var(--ex-emerald);
   color: #fff !important;
 }
 
-.ex-btn-primary:hover {
+.ex-btn-primary:hover,
+button.ex-btn.ex-btn-primary:hover:not(:disabled) {
   background: var(--ex-emerald-hover);
 }
 

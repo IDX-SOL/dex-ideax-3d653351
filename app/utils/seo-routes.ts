@@ -21,6 +21,8 @@ export interface SeoRouteDefinition {
   /** When set, used as the full document title (no `| broker` suffix). */
   pageTitle?: string;
   description: string;
+  /** Route-specific keywords meta; falls back to site-wide VITE_SEO_KEYWORDS. */
+  keywords?: string;
   /** Included in sitemap.xml when true (default false for aux routes). */
   indexable?: boolean;
   changefreq?: SeoChangeFreq;
@@ -31,6 +33,7 @@ export const SEO_NOINDEX_PREFIXES = [
   "/ai-futures-bot",
   "/portfolio",
   "/perp",
+  "/rewards/affiliate",
 ] as const;
 
 export const SEO_ROBOTS_DISALLOW = [
@@ -99,21 +102,31 @@ export const SEO_INDEXABLE_ROUTES: SeoRouteDefinition[] = [
     priority: 0.5,
   },
   {
-    path: "/rewards/affiliate",
-    titleSuffix: "Affiliate",
-    description: "Refer traders and track affiliate rewards on IDX Exchange.",
+    path: "/fees",
+    titleSuffix: "IDX Exchange Perpetual Trading Fees",
+    description:
+      "IDX Exchange perpetual trading fees: crypto perps from 1.9 bps maker and 4.9 bps taker, RWA perps from 0 bps maker and 4.9 bps taker. See the full schedule.",
     indexable: true,
     changefreq: "weekly",
-    priority: 0.5,
+    priority: 0.9,
+  },
+  {
+    path: "/affiliate-program",
+    titleSuffix: "IDX Exchange Affiliate Program",
+    description:
+      "Join the IDX Exchange affiliate program. Get a referral code, share it with traders, and earn commission on the trading fees from referred trades.",
+    keywords:
+      "IDX Exchange affiliate program, crypto affiliate program, perpetual futures referral, trading fee commission, IDX referral code, crypto referral program",
+    indexable: true,
+    changefreq: "weekly",
+    priority: 0.9,
   },
 ];
 
 /** Routes that get static index.html copies in build.ts (includes noindex app pages). */
 export const SEO_STATIC_BUILD_ROUTES: SeoRouteDefinition[] = [
   SEO_HOME_ROUTE,
-  ...SEO_INDEXABLE_ROUTES.filter(
-    (route) => route.path !== "/rewards/affiliate",
-  ),
+  ...SEO_INDEXABLE_ROUTES,
   {
     path: "/perp",
     titleSuffix: "Futures",

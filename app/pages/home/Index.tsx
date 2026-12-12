@@ -1,7 +1,8 @@
-import { Helmet } from "react-helmet-async";
 import { useMemo } from "react";
+import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import ExchangeHomePage from "@/components/exchange-home/ExchangeHomePage";
+import HomeFaq from "@/components/exchange-home/HomeFaq";
 import { getRuntimeConfig } from "@/utils/runtime-config";
 import { getHomeStructuredData, getPageMeta } from "@/utils/seo";
 import { SEO_HOME_PAGE_TITLE } from "@/utils/seo-routes";
@@ -25,6 +26,7 @@ export default function HomeIndex() {
         </script>
       </Helmet>
       <ExchangeHomePage />
+      <HomeFaq />
     </>
   );
 }

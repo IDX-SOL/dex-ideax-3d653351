@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { resolveSymbolIconUrls } from "@/config/exchange/symbolIcon";
 import { MARKETS_URL, tradeUrl } from "@/config/exchange/urls";
-import { symbolIconUrl } from "@/config/exchange/symbolIcon";
 import { fetchMarketsSnapshot } from "@/lib/exchange/exchangeData";
 import { updateSymbol } from "@/utils/storage";
 import FearGreedGauge from "./FearGreedGauge";
@@ -34,6 +34,47 @@ function formatPrice(price: number) {
   return `$${price.toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 5 })}`;
 }
 
+function GainerIcon({ iconKey, label }: { iconKey: string; label: string }) {
+  const { primary, fallback } = resolveSymbolIconUrls(iconKey);
+  const [src, setSrc] = useState(primary);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setSrc(primary);
+    setFailed(false);
+  }, [primary]);
+
+  if (failed) {
+    return (
+      <span
+        className="ex-markets-gainer-icon ex-markets-icon-fallback"
+        aria-hidden="true"
+      >
+        {(label || "?").slice(0, 1)}
+      </span>
+    );
+  }
+
+  return (
+    <img
+      className="ex-markets-gainer-icon"
+      src={src}
+      alt=""
+      width={18}
+      height={18}
+      loading="lazy"
+      decoding="async"
+      onError={() => {
+        if (src !== fallback) {
+          setSrc(fallback);
+          return;
+        }
+        setFailed(true);
+      }}
+    />
+  );
+}
+
 function GainerRow({
   item,
 }: {
@@ -57,20 +98,11 @@ function GainerRow({
       onClick={() => updateSymbol(item.symbol)}
     >
       <div className="ex-markets-gainer-symbol">
-        <img
-          className="ex-markets-gainer-icon"
-          src={symbolIconUrl(iconKey)}
-          alt=""
-          width={18}
-          height={18}
-          loading="lazy"
-        />
+        <GainerIcon iconKey={iconKey} label={label} />
         <span>{label}</span>
       </div>
       <span className="ex-markets-gainer-price">{formatPrice(item.price)}</span>
-      <span
-        className={`ex-markets-gainer-change${up ? " is-up" : " is-down"}`}
-      >
+      <span className={`ex-markets-gainer-change${up ? " is-up" : " is-down"}`}>
         {formatPctChange(item.changePct)}
       </span>
     </Link>

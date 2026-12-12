@@ -1,24 +1,24 @@
-import { getRuntimeConfig } from "@/utils/runtime-config";
-import { cn } from "@orderly.network/ui";
 import { SVGProps, useId } from "react";
+import { useNavigate } from "react-router-dom";
+import { cn } from "@orderly.network/ui";
 
+/** Internal rewards entry — do not open external Orderly campaign URLs. */
 export function buildCampaignsUrl(): string {
-  const brokerId = getRuntimeConfig("VITE_ORDERLY_BROKER_ID") ?? "";
-  return `https://app.orderly.network/campaigns/?utm_source=${encodeURIComponent(
-    brokerId
-  )}&utm_medium=navbar`;
+  return "/rewards";
 }
 
 export function CampaignsNavTitle({ title }: { title: string }) {
+  const navigate = useNavigate();
+
   return (
     <button
       type="button"
       className={cn(
         "flex items-center gap-1 px-2 w-full h-8",
-        "rounded-md md:hover:bg-[rgb(var(--oui-color-base-7))]"
+        "rounded-md md:hover:bg-[rgb(var(--oui-color-base-7))]",
       )}
       onClick={() => {
-        window.open(buildCampaignsUrl(), "_blank", "noopener");
+        navigate("/rewards");
       }}
     >
       <span

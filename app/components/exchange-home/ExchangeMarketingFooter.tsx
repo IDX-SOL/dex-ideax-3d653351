@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import DemoGuideModal from "@/components/exchange-home/DemoGuideModal";
 import {
-  AFFILIATE_URL,
+  AFFILIATE_PROGRAM_URL,
   CHANNEL_NEWS_URL,
   DOCS_EXCHANGE_URL,
+  FEES_URL,
   FUTURES_URL,
   LAUNCHLAB_URL,
   MARKETS_URL,
@@ -141,7 +142,8 @@ export function ExchangeMarketingFooter() {
             <Link to={MARKETS_URL}>Markets</Link>
             <Link to={SWAP_URL}>Swap</Link>
             <a href={LAUNCHLAB_URL}>Launch</a>
-            <Link to={AFFILIATE_URL}>Refer</Link>
+            <Link to={FEES_URL}>Fees</Link>
+            <Link to={AFFILIATE_PROGRAM_URL}>Affiliate</Link>
             <button
               type="button"
               className="ex-footer-nav-demo"
@@ -152,10 +154,18 @@ export function ExchangeMarketingFooter() {
             <a href={TOOLS_SITE_URL} target="_blank" rel="noopener noreferrer">
               Tools
             </a>
-            <a href={DOCS_EXCHANGE_URL} target="_blank" rel="noopener noreferrer">
+            <a
+              href={DOCS_EXCHANGE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Docs
             </a>
-            <a href={CHANNEL_NEWS_URL} target="_blank" rel="noopener noreferrer">
+            <a
+              href={CHANNEL_NEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Crypto news
             </a>
           </nav>

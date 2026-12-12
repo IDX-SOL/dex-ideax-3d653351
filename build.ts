@@ -1,15 +1,12 @@
 import { execSync } from "child_process";
 import fs from "fs/promises";
 import path from "path";
+import { SEO_HOME_ROUTE, getSeoRouteForPath } from "./app/utils/seo-routes";
 import {
   getSeoInjectionOptions,
   injectSeoIntoHtml,
   isNoindexPath,
 } from "./scripts/generate-seo-files";
-import {
-  SEO_HOME_ROUTE,
-  getSeoRouteForPath,
-} from "./app/utils/seo-routes";
 
 const STATIC_ROUTES = [
   "/futures",
@@ -24,6 +21,8 @@ const STATIC_ROUTES = [
   "/leaderboard",
   "/swap",
   "/points",
+  "/fees",
+  "/affiliate-program",
 ];
 
 interface SymbolInfo {

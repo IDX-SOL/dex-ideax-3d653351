@@ -165,7 +165,7 @@ export function getPageMeta(options: GetPageMetaOptions = {}): SeoTag[] {
     ? buildCanonicalUrl(siteUrl, resolved.path, basePath)
     : "";
   const metaImage = getOgImageUrl(siteUrl);
-  const metaKeywords = config.keywords;
+  const metaKeywords = route?.keywords || config.keywords;
 
   const tags: SeoTag[] = [];
 
@@ -242,6 +242,23 @@ export function getPageMeta(options: GetPageMetaOptions = {}): SeoTag[] {
 
   tags.push(...generateHrefLangLinks(resolved.path));
   return tags;
+}
+
+export function getFaqPageStructuredData(
+  faqs: { question: string; answer: string }[],
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
 }
 
 export function getHomeStructuredData(): Record<string, unknown> {
