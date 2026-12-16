@@ -127,10 +127,24 @@ function generateHrefLangLinks(path: string): LinkTag[] {
 }
 
 export function getOgImageUrl(siteUrl?: string): string | undefined {
-  const base = siteUrl || getSEOConfig().siteUrl;
-  if (!base) return undefined;
-  const origin = base.endsWith("/") ? base.slice(0, -1) : base;
-  return `${origin}/og-image.jpg`;
+  return absoluteAssetUrl(siteUrl || getSEOConfig().siteUrl, "/og-image.jpg");
+}
+
+function absoluteAssetUrl(
+  siteUrl: string | undefined,
+  assetPath: string,
+  basePath = "/",
+): string | undefined {
+  if (!siteUrl) return undefined;
+  if (/^https?:\/\//.test(assetPath)) return assetPath;
+  const origin = siteUrl.endsWith("/") ? siteUrl.slice(0, -1) : siteUrl;
+  const path = assetPath.startsWith("/") ? assetPath : `/${assetPath}`;
+  const base =
+    basePath.endsWith("/") && basePath.length > 1
+      ? basePath.slice(0, -1)
+      : basePath;
+  const prefixed = !base || base === "/" ? path : `${base}${path}`;
+  return `${origin}${prefixed}`;
 }
 
 export interface GetPageMetaOptions {
@@ -164,7 +178,9 @@ export function getPageMeta(options: GetPageMetaOptions = {}): SeoTag[] {
   const canonical = siteUrl
     ? buildCanonicalUrl(siteUrl, resolved.path, basePath)
     : "";
-  const metaImage = getOgImageUrl(siteUrl);
+  const metaImage = route?.ogImage
+    ? absoluteAssetUrl(siteUrl, route.ogImage, basePath)
+    : getOgImageUrl(siteUrl);
   const metaKeywords = route?.keywords || config.keywords;
 
   const tags: SeoTag[] = [];

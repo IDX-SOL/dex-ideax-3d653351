@@ -23,6 +23,10 @@ export interface SeoRouteDefinition {
   description: string;
   /** Route-specific keywords meta; falls back to site-wide VITE_SEO_KEYWORDS. */
   keywords?: string;
+  /** Site path for the share image. Falls back to /og-image.jpg. */
+  ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   /** Included in sitemap.xml when true (default false for aux routes). */
   indexable?: boolean;
   changefreq?: SeoChangeFreq;
@@ -130,6 +134,10 @@ export const SEO_INDEXABLE_ROUTES: SeoRouteDefinition[] = [
       "2027 study: crypto trading bots vs AI agents on Binance, OKX, Bybit, and Bitget — grids, copy trading, and research on real profits. Practice perps on IDX Exchange.",
     keywords:
       "do crypto trading bots make money, crypto trading bots 2027, AI trading agents, trading bots vs AI agents, Binance grid bot, OKX trading bots, Bybit futures grid, Bitget bot copy trading",
+    ogImage:
+      "/guides/crypto-trading-bots-2027/binance-spot-grid-trading-bots-marketplace-2027.webp",
+    ogImageWidth: 1400,
+    ogImageHeight: 1041,
     indexable: true,
     changefreq: "monthly",
     priority: 0.85,
@@ -142,6 +150,10 @@ export const SEO_INDEXABLE_ROUTES: SeoRouteDefinition[] = [
       "Why futures grid bots lose money: round-trip fees, 8-hour funding, and liquidation inside the range. Worked math, then practice perps on IDX Exchange.",
     keywords:
       "why grid bots lose money, futures grid liquidation, grid bot fees, funding rate grid bot, grid trading break even, perpetual grid bot losses",
+    ogImage:
+      "/guides/why-grid-bots-lose-money/binance-futures-grid-manual-settings-leverage-range-2027.webp",
+    ogImageWidth: 800,
+    ogImageHeight: 1220,
     indexable: true,
     changefreq: "monthly",
     priority: 0.84,

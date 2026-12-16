@@ -123,8 +123,9 @@ export function injectSeoIntoHtml(
   const canonical = escapeHtmlAttr(
     buildCanonicalUrl(options.siteUrl, route.path, options.basePath),
   );
+  const ogImagePath = route.ogImage || options.ogImagePath;
   const ogImage = escapeHtmlAttr(
-    `${options.siteUrl.replace(/\/$/, "")}${withBasePath(options.ogImagePath, options.basePath)}`,
+    `${options.siteUrl.replace(/\/$/, "")}${withBasePath(ogImagePath, options.basePath)}`,
   );
   const robotsContent = options.noindex ? "noindex, nofollow" : "index, follow";
 
@@ -193,6 +194,16 @@ export function injectSeoIntoHtml(
     /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
     `<meta name="twitter:image" content="${ogImage}" />`,
   );
+  if (route.ogImageWidth && route.ogImageHeight) {
+    next = next.replace(
+      /<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/?>/,
+      `<meta property="og:image:width" content="${route.ogImageWidth}" />`,
+    );
+    next = next.replace(
+      /<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/?>/,
+      `<meta property="og:image:height" content="${route.ogImageHeight}" />`,
+    );
+  }
 
   return withGuideStaticHtml(next, route.path);
 }

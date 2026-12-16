@@ -115,8 +115,6 @@ export default function GridBotLossesGuideIndex() {
         <meta property="og:type" content="article" />
         <meta property="og:description" content={META_DESCRIPTION} />
         <meta name="twitter:description" content={META_DESCRIPTION} />
-        <meta property="og:image" content={OG_IMAGE} />
-        <meta name="twitter:image" content={OG_IMAGE} />
         <script type="application/ld+json">{JSON.stringify(ARTICLE_LD)}</script>
         <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
       </Helmet>

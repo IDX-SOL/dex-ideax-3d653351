@@ -182,14 +182,6 @@ export default function CryptoTradingBotsGuideIndex() {
         <meta property="og:type" content="article" />
         <meta property="og:description" content={META_DESCRIPTION} />
         <meta name="twitter:description" content={META_DESCRIPTION} />
-        <meta
-          property="og:image"
-          content={`https://dex.idxsolana.io${IMG}/binance-spot-grid-trading-bots-marketplace-2027.webp`}
-        />
-        <meta
-          name="twitter:image"
-          content={`https://dex.idxsolana.io${IMG}/binance-spot-grid-trading-bots-marketplace-2027.webp`}
-        />
         <script type="application/ld+json">{JSON.stringify(ARTICLE_LD)}</script>
         <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
       </Helmet>
