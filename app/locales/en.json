@@ -7,5 +7,6 @@
   "extend.swap": "Swap",
   "extend.tradingPoints.points": "Points",
   "extend.tradingLeaderboard.leaderboard": "Leaderboard",
-  "extend.tradingLeaderboard.campaigns": "Campaigns"
+  "extend.tradingLeaderboard.campaigns": "Campaigns",
+  "affiliate.referralCode.bind.skip": "No, I was not referred by anyone. Continue to create my referral code and earn commission."
 }
