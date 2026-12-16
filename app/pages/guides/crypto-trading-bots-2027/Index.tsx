@@ -12,6 +12,7 @@ import {
 import { usePageSEO } from "@/hooks/usePageSEO";
 import { getFaqPageStructuredData } from "@/utils/seo";
 import { renderSEOTags } from "@/utils/seo-tags";
+import { removeStaticHero } from "@/utils/staticHero";
 import "@/styles/affiliate-program.css";
 import "@/styles/crypto-trading-bots-guide.css";
 import "@/styles/fees-page.css";
@@ -169,6 +170,7 @@ export default function CryptoTradingBotsGuideIndex() {
   const faqLd = getFaqPageStructuredData(FAQS);
 
   useEffect(() => {
+    removeStaticHero();
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [pathname]);
 

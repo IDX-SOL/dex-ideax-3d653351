@@ -10,6 +10,7 @@ import {
   resolvePageTitle,
   type SeoRouteDefinition,
 } from "../app/utils/seo-routes";
+import { withGuideStaticHtml } from "./guide-static-html";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -117,9 +118,7 @@ export function injectSeoIntoHtml(
     noindex?: boolean;
   },
 ): string {
-  const pageTitle = escapeHtmlAttr(
-    resolvePageTitle(route, options.brokerName),
-  );
+  const pageTitle = escapeHtmlAttr(resolvePageTitle(route, options.brokerName));
   const description = escapeHtmlAttr(route.description);
   const canonical = escapeHtmlAttr(
     buildCanonicalUrl(options.siteUrl, route.path, options.basePath),
@@ -130,13 +129,12 @@ export function injectSeoIntoHtml(
   const robotsContent = options.noindex ? "noindex, nofollow" : "index, follow";
 
   let next = html;
-  next = next.replace(/<title>[\s\S]*?<\/title>/, `<title>${pageTitle}</title>`);
+  next = next.replace(
+    /<title>[\s\S]*?<\/title>/,
+    `<title>${pageTitle}</title>`,
+  );
 
-  const upsertMeta = (
-    pattern: RegExp,
-    tag: string,
-    anchor: string,
-  ) => {
+  const upsertMeta = (pattern: RegExp, tag: string, anchor: string) => {
     if (pattern.test(next)) {
       next = next.replace(pattern, tag);
     } else {
@@ -196,7 +194,7 @@ export function injectSeoIntoHtml(
     `<meta name="twitter:image" content="${ogImage}" />`,
   );
 
-  return next;
+  return withGuideStaticHtml(next, route.path);
 }
 
 export function getSeoInjectionOptions(config: Config = loadConfig()) {
