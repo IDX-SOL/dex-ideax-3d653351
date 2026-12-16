@@ -41,6 +41,14 @@
   max-width: 34rem;
 }
 
+.tbg-page .ap-copy a,
+.tbg-page .tbg-card a,
+.tbg-page .ap-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
 .tbg-toc {
   margin: 0;
   padding: 1rem 1.15rem;
@@ -131,8 +139,28 @@
   margin-top: 1.5rem;
 }
 
-#dex .tbg-figure {
-  max-width: 36rem;
+.tbg-figure--form {
+  max-width: 28rem;
+  margin-top: 1.5rem;
+}
+
+.tbg-figure--form img {
+  max-height: 36rem;
+  object-fit: contain;
+  object-position: top center;
+}
+
+.tbg-diagram {
+  margin: 1.5rem 0 0;
+  max-width: 40rem;
+}
+
+.tbg-diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ap-dark-line);
 }
 
 #dex .tbg-figure img {

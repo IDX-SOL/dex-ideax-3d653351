@@ -24,6 +24,7 @@ const STATIC_ROUTES = [
   "/fees",
   "/affiliate-program",
   "/guides/crypto-trading-bots-vs-ai-agents-2027",
+  "/guides/why-grid-bots-lose-money",
 ];
 
 interface SymbolInfo {

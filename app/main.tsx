@@ -23,6 +23,9 @@ const AffiliateProgramIndex = lazy(
 const CryptoTradingBotsGuideIndex = lazy(
   () => import("./pages/guides/crypto-trading-bots-2027/Index"),
 );
+const GridBotLossesGuideIndex = lazy(
+  () => import("./pages/guides/why-grid-bots-lose-money/Index"),
+);
 const FuturesIndex = lazy(() => import("./pages/futures/Index"));
 const PerpLayout = lazy(() => import("./pages/perp/Layout"));
 const PerpIndex = lazy(() => import("./pages/perp/Index"));
@@ -111,6 +114,10 @@ const router = createBrowserRouter(
             {
               path: "guides/crypto-trading-bots-vs-ai-agents-2027",
               element: <CryptoTradingBotsGuideIndex />,
+            },
+            {
+              path: "guides/why-grid-bots-lose-money",
+              element: <GridBotLossesGuideIndex />,
             },
           ],
         },

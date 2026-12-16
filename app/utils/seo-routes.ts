@@ -134,6 +134,18 @@ export const SEO_INDEXABLE_ROUTES: SeoRouteDefinition[] = [
     changefreq: "monthly",
     priority: 0.85,
   },
+  {
+    path: "/guides/why-grid-bots-lose-money",
+    titleSuffix: "Why Grid Bots Lose Money: Fees, Funding, and Liquidation",
+    pageTitle: "Why Grid Bots Lose Money: Fees, Funding, and Liquidation | IDX",
+    description:
+      "Why futures grid bots lose money: round-trip fees, 8-hour funding, and liquidation inside the range. Worked math, then practice perps on IDX Exchange.",
+    keywords:
+      "why grid bots lose money, futures grid liquidation, grid bot fees, funding rate grid bot, grid trading break even, perpetual grid bot losses",
+    indexable: true,
+    changefreq: "monthly",
+    priority: 0.84,
+  },
 ];
 
 /** Routes that get static index.html copies in build.ts (includes noindex app pages). */

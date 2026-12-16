@@ -16,6 +16,7 @@ export const API_KEYS_URL = "/portfolio/api-key";
 export const BOT_URL = "/ai-futures-bot";
 export const TRADING_BOTS_GUIDE_URL =
   "/guides/crypto-trading-bots-vs-ai-agents-2027";
+export const GRID_LOSSES_GUIDE_URL = "/guides/why-grid-bots-lose-money";
 
 export function tradeUrl(symbol: string) {
   return `${FUTURES_URL}?symbol=${encodeURIComponent(symbol)}`;

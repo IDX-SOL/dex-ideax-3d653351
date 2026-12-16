@@ -8,6 +8,7 @@ import {
   DOCS_EXCHANGE_DEMO_URL,
   DOCS_URL,
   FUTURES_URL,
+  GRID_LOSSES_GUIDE_URL,
 } from "@/config/exchange/urls";
 import { usePageSEO } from "@/hooks/usePageSEO";
 import { getFaqPageStructuredData } from "@/utils/seo";
@@ -386,6 +387,9 @@ export default function CryptoTradingBotsGuideIndex() {
               <p className="ap-copy">
                 Marketing blurs labels. Classify systems by how the trade
                 decision is made — not by whether the landing page says “AI.”
+                For the fee, funding, and liquidation math on grids, see{" "}
+                <Link to={GRID_LOSSES_GUIDE_URL}>why grid bots lose money</Link>
+                .
               </p>
             </header>
             <div className="tbg-grid-2">
