@@ -1,8 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useReferralContext } from "@orderly.network/affiliate";
+import { useAccount } from "@orderly.network/hooks";
+import { useTranslation } from "@orderly.network/i18n";
 import { useAppContext } from "@orderly.network/react-app";
-import { modal } from "@orderly.network/ui";
+import { AccountStatusEnum } from "@orderly.network/types";
+import { modal, useScreen } from "@orderly.network/ui";
+import {
+  WalletConnectorModalId,
+  WalletConnectorSheetId,
+} from "@orderly.network/ui-connector";
 import { AffiliateReferralProvider } from "@/components/affiliate/AffiliateReferralProvider";
 import { AFFILIATE_URL, FUTURES_URL } from "@/config/exchange/urls";
 import { useOrderlyBoot } from "@/contexts/OrderlyBootContext";
@@ -50,7 +57,10 @@ export function AffiliateConnectCta() {
 
 function AffiliateConnectCtaReady() {
   const navigate = useNavigate();
-  const { connectWallet } = useAppContext();
+  const { connectWallet, wrongNetwork } = useAppContext();
+  const { state } = useAccount();
+  const { isMobile } = useScreen();
+  const { t } = useTranslation();
   const {
     disconnected,
     tradingReady,
@@ -185,16 +195,44 @@ function AffiliateConnectCtaReady() {
 
     pendingRef.current = true;
     setPendingFlow(true);
+
+    // Wallet is already connected. Open the same account / enable-trading modal the header uses.
+    if (!disconnected) {
+      if (wrongNetwork) {
+        const wrongNetworkBtn = document.querySelector<HTMLButtonElement>(
+          '[data-testid="oui-testid-nav-bar-wrongNetwork-btn"]',
+        );
+        if (wrongNetworkBtn) {
+          wrongNetworkBtn.click();
+          return;
+        }
+      }
+      const modalId = isMobile
+        ? WalletConnectorSheetId
+        : WalletConnectorModalId;
+      const title =
+        state.status < AccountStatusEnum.SignedIn
+          ? t("connector.createAccount")
+          : t("connector.enableTrading");
+      void modal.show(modalId, { title }).catch(() => undefined);
+      return;
+    }
+
     triggerHeaderConnect(connectWallet);
   }, [
     connectWallet,
     dashboardReady,
+    disconnected,
     hasAffiliateAccess,
     isLoading,
+    isMobile,
     isMultiLevelReferralUnlocked,
     navigate,
     openCreateReferralCodeFlow,
+    state.status,
+    t,
     tradingReady,
+    wrongNetwork,
   ]);
 
   let label = "Connect wallet";
