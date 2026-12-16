@@ -121,6 +121,19 @@ export const SEO_INDEXABLE_ROUTES: SeoRouteDefinition[] = [
     changefreq: "weekly",
     priority: 0.9,
   },
+  {
+    path: "/guides/crypto-trading-bots-vs-ai-agents-2027",
+    titleSuffix: "Do Crypto Trading Bots Make Money in 2027? Bots vs AI Agents",
+    pageTitle:
+      "Do Crypto Trading Bots Make Money in 2027? Bots vs AI Agents | IDX",
+    description:
+      "2027 study: crypto trading bots vs AI agents on Binance, OKX, Bybit, and Bitget — grids, copy trading, and research on real profits. Practice perps on IDX Exchange.",
+    keywords:
+      "do crypto trading bots make money, crypto trading bots 2027, AI trading agents, trading bots vs AI agents, Binance grid bot, OKX trading bots, Bybit futures grid, Bitget bot copy trading",
+    indexable: true,
+    changefreq: "monthly",
+    priority: 0.85,
+  },
 ];
 
 /** Routes that get static index.html copies in build.ts (includes noindex app pages). */

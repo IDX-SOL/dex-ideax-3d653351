@@ -14,6 +14,8 @@ export const AFFILIATE_PROGRAM_URL = "/affiliate-program";
 export const FEES_URL = "/fees";
 export const API_KEYS_URL = "/portfolio/api-key";
 export const BOT_URL = "/ai-futures-bot";
+export const TRADING_BOTS_GUIDE_URL =
+  "/guides/crypto-trading-bots-vs-ai-agents-2027";
 
 export function tradeUrl(symbol: string) {
   return `${FUTURES_URL}?symbol=${encodeURIComponent(symbol)}`;

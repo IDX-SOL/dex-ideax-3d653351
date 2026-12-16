@@ -20,6 +20,9 @@ const FeesIndex = lazy(() => import("./pages/fees/Index"));
 const AffiliateProgramIndex = lazy(
   () => import("./pages/affiliate-program/Index"),
 );
+const CryptoTradingBotsGuideIndex = lazy(
+  () => import("./pages/guides/crypto-trading-bots-2027/Index"),
+);
 const FuturesIndex = lazy(() => import("./pages/futures/Index"));
 const PerpLayout = lazy(() => import("./pages/perp/Layout"));
 const PerpIndex = lazy(() => import("./pages/perp/Index"));
@@ -105,6 +108,10 @@ const router = createBrowserRouter(
             { index: true, element: <HomeIndex /> },
             { path: "fees", element: <FeesIndex /> },
             { path: "affiliate-program", element: <AffiliateProgramIndex /> },
+            {
+              path: "guides/crypto-trading-bots-vs-ai-agents-2027",
+              element: <CryptoTradingBotsGuideIndex />,
+            },
           ],
         },
         {

@@ -1,0 +1,263 @@
+/* Guide page extras on top of affiliate-program.css */
+
+/* —— Hero: copy + TOC side by side —— */
+.tbg-hero.ap-hero {
+  padding-block: 3.5rem 3.25rem;
+}
+
+.tbg-hero-grid {
+  display: grid;
+  gap: 1.75rem;
+  align-items: start;
+  text-align: left;
+}
+
+.tbg-hero-copy {
+  max-width: 38rem;
+}
+
+.tbg-page .tbg-hero .ap-h1 {
+  max-width: none;
+  margin-inline: 0;
+  font-size: clamp(1.85rem, 4.2vw, 2.65rem);
+  line-height: 1.12;
+}
+
+.tbg-page .tbg-hero .ap-lead {
+  margin-top: 1rem;
+  max-width: 36rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ap-ink-muted);
+}
+
+.tbg-page .tbg-hero .ex-actions {
+  justify-content: flex-start;
+  margin-top: 1.35rem;
+}
+
+.tbg-page .tbg-hero .ap-note {
+  margin-inline: 0;
+  max-width: 34rem;
+}
+
+.tbg-toc {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--ap-ink-line);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.55);
+  align-self: stretch;
+}
+
+.ap-dark .tbg-toc {
+  border-color: var(--ap-dark-line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tbg-toc-title {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ap-emerald);
+}
+
+.tbg-toc ol {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.tbg-toc a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+@media (min-width: 780px) {
+  .tbg-hero-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(13rem, 0.7fr);
+    gap: 1.75rem 2rem;
+    align-items: start;
+  }
+}
+
+/* —— Screenshots: capped + 2-col gallery —— */
+.tbg-shot-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 780px) {
+  .tbg-shot-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.35rem 1.5rem;
+  }
+}
+
+.tbg-figure {
+  margin: 0;
+  max-width: 36rem;
+}
+
+.tbg-shot-grid .tbg-figure {
+  max-width: none;
+}
+
+.tbg-figure img {
+  display: block;
+  width: 100%;
+  max-height: 20rem;
+  height: auto;
+  object-fit: contain;
+  object-position: top center;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ap-dark-line);
+  background: #0b0e11;
+}
+
+.ap-light .tbg-figure img {
+  border-color: var(--ap-ink-line);
+}
+
+#dex .tbg-figure {
+  max-width: 36rem;
+  margin-top: 1.5rem;
+}
+
+#dex .tbg-figure {
+  max-width: 36rem;
+}
+
+#dex .tbg-figure img {
+  max-height: 20rem;
+}
+
+.tbg-caption {
+  margin: 0.55rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ap-dark-muted);
+}
+
+.ap-light .tbg-caption {
+  color: var(--ap-ink-muted);
+}
+
+/* —— Shared study blocks —— */
+.tbg-grid-2 {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .tbg-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tbg-card {
+  padding: 1.15rem 1.2rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--ap-dark-line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ap-light .tbg-card {
+  border-color: var(--ap-ink-line);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.tbg-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.tbg-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ap-dark-muted);
+}
+
+.ap-light .tbg-card p {
+  color: var(--ap-ink-muted);
+}
+
+.tbg-callout {
+  margin-top: 1.5rem;
+  padding: 1rem 1.15rem;
+  border-radius: 0.85rem;
+  border-left: 3px solid var(--ap-emerald);
+  background: rgba(4, 120, 87, 0.12);
+}
+
+.tbg-callout p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.tbg-sources {
+  margin: 1rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ap-dark-muted);
+}
+
+.ap-light .tbg-sources {
+  color: var(--ap-ink-muted);
+}
+
+.tbg-sources a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.tbg-page .fp-table-wrap {
+  margin-top: 1.25rem;
+  overflow-x: auto;
+}
+
+.tbg-page .fp-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tbg-page .fp-table th,
+.tbg-page .fp-table td {
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--ap-dark-line);
+  vertical-align: top;
+}
+
+.ap-light .tbg-page .fp-table th,
+.ap-light .tbg-page .fp-table td {
+  border-bottom-color: var(--ap-ink-line);
+}
+
+.tbg-page .fp-table th {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ap-dark-muted);
+}
+
+.ap-light .tbg-page .fp-table th {
+  color: var(--ap-ink-muted);
+}
