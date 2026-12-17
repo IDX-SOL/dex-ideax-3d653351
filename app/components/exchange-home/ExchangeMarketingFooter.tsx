@@ -18,6 +18,7 @@ import {
   SOCIAL_YOUTUBE_URL,
   SWAP_URL,
   TOOLS_SITE_URL,
+  WALLET_SITE_URL,
 } from "@/config/exchange/urls";
 import { withBasePath } from "@/utils/base-path";
 import "@/styles/exchange-home.css";
@@ -153,6 +154,9 @@ export function ExchangeMarketingFooter() {
             </button>
             <a href={TOOLS_SITE_URL} target="_blank" rel="noopener noreferrer">
               Tools
+            </a>
+            <a href={WALLET_SITE_URL} target="_blank" rel="noopener noreferrer">
+              IDX Wallet
             </a>
             <a
               href={DOCS_EXCHANGE_URL}

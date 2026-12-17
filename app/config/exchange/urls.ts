@@ -1,5 +1,6 @@
 export const SITE_URL = "https://idxsolana.io";
 export const TOOLS_SITE_URL = "https://tools.idxsolana.io";
+export const WALLET_SITE_URL = "https://www.idxwallet.com";
 export const DOCS_URL = "https://docs.idxsolana.io";
 export const DOCS_EXCHANGE_URL = `${DOCS_URL}/idx-exchange`;
 export const DOCS_EXCHANGE_API_URL = `${DOCS_URL}/idx-exchange/api`;
