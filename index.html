@@ -224,6 +224,21 @@
       </p>
     </div>
     <div id="root"></div>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var mailId = params.get("eh_m");
+        if (!mailId) return;
+        var recipient = params.get("eh_r") || "";
+        var sig = params.get("eh_s") || "";
+        if (!/^[a-f0-9]{64}$/i.test(recipient) || !/^[a-f0-9]{64}$/i.test(sig)) return;
+        var base = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+          ? "http://localhost:3010"
+          : "https://apiautobot.idxsolana.io";
+        var img = new Image();
+        img.src = base + "/email-hub/land.gif?m=" + encodeURIComponent(mailId) + "&r=" + encodeURIComponent(recipient) + "&sig=" + encodeURIComponent(sig) + "&s=exchange";
+      })();
+    </script>
     <script type="module" src="/app/main.tsx"></script>
   </body>
 </html>
