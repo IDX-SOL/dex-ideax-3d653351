@@ -449,8 +449,8 @@ button.ex-btn.ex-btn-primary:hover:not(:disabled) {
 
 .ex-device-laptop .ex-device-screen {
   border-radius: calc(2.5 * var(--ex-mm));
-  /* Match public/exchange-home/trade-desktop.png (1024×683) */
-  aspect-ratio: 1024 / 683;
+  /* Match public/exchange-home/trade-desktop.png (1024×589) */
+  aspect-ratio: 1024 / 589;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45);
 }
 

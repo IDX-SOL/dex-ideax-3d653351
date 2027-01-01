@@ -226,7 +226,7 @@ export default function ExchangeHomePage() {
                         alt="IDX Perps Pro terminal on MacBook"
                         className="ex-shot"
                         width={1024}
-                        height={683}
+                        height={589}
                       />
                     </div>
                   </div>
