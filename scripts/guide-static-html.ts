@@ -18,8 +18,8 @@ const GUIDE_SEO_INNER_HTML = `
       <p>Automation is easy to launch. A verified retail edge after fees is rare. Bloomberg’s coverage of AI trading contests found most models lost money and overtraded. Neutralis Insights (November 2026) found about 74% of Hyperliquid user vaults with non-zero PnL were losing. Bitquery found about 64% of wallets in those user vaults were down. The IC3 paper “Paper Agents, Paper Gains” measured Solana agent platforms where aggregate user PnL fell to about −$191.7 million across 925,323 holders, and many products labeled agents were not clearly autonomous. Telegram “AI bots” that demand seed phrases or withdrawal fees are scams. Real exchange bots keep funds in your exchange account.</p>
       <h2>DEX trading bots and AI agents</h2>
       <p>Perp DEXes rarely ship a Binance-sized bot supermarket. Automation is more often an API, an open-source bot, or an installable module. Orderly’s Starchild module is an in-DEX AI agent with a trader-set wallet policy. An agent with a sandbox is still not a profit guarantee. Leverage, liquidation, and funding stay the hard problems.</p>
-      <h2>What to do on IDX Exchange</h2>
-      <p>Learn maker and taker fees, funding, and liquidation before you trust a bot with size. Practice on IDX with demo USDC. If you already have rules, skip marketplace copy cards and use market data plus your own strategy through the IDX Exchange API, then create keys in Portfolio. You still own leverage, funding, and liquidation risk.</p>
+      <h2>What to do on IDX Perps</h2>
+      <p>Learn maker and taker fees, funding, and liquidation before you trust a bot with size. Practice on IDX with demo USDC. If you already have rules, skip marketplace copy cards and use market data plus your own strategy through the IDX Perps API, then create keys in Portfolio. You still own leverage, funding, and liquidation risk.</p>
       <h2>Crypto trading bots FAQ</h2>
       <h3>Do crypto trading bots make money in 2027?</h3>
       <p>Sometimes in the right market regime — for example a grid in a range. They are not a guaranteed income machine. Fees, funding, leverage, and trend breakouts can erase grid profits or liquidate futures bots. Treat leaderboard screenshots as marketing, not a personal forecast.</p>
@@ -29,10 +29,10 @@ const GUIDE_SEO_INNER_HTML = `
       <p>It is simpler, not safer. You still hold the leverage and pay fees. You also depend on the leader’s risk habits and on fill quality that may differ from theirs. Prefer long running-time records and disclosed drawdowns over one-week ROI spikes.</p>
       <h3>Why do AI trading agents get so much hype?</h3>
       <p>Because the promise is set-and-forget profit. Public experiments and retail studies keep showing the opposite for most users: overtrading, inconsistent decisions, and large collective losses. Scams also use “AI bot” language on Telegram to demand deposits and fake withdrawal fees.</p>
-      <h3>Does IDX Exchange have Binance-style grid bots?</h3>
-      <p>IDX Exchange is a wallet-funded perpetual futures venue. This guide explains the wider market so you can judge bots and agents honestly. Practice risk and order flow on IDX with demo USDC before using any automation elsewhere. You can also build your own rules with the IDX Exchange API.</p>
+      <h3>Does IDX Perps have Binance-style grid bots?</h3>
+      <p>IDX Perps is a wallet-funded perpetual futures venue. This guide explains the wider market so you can judge bots and agents honestly. Practice risk and order flow on IDX with demo USDC before using any automation elsewhere. You can also build your own rules with the IDX Perps API.</p>
       <h3>How should I practice before using bots?</h3>
-      <p>Learn maker vs taker fees, funding, liquidation, and position sizing on a real perp UI first. IDX Exchange offers a demo path with test USDC so you can build habits without mainnet capital.</p>
+      <p>Learn maker vs taker fees, funding, liquidation, and position sizing on a real perp UI first. IDX Perps offers a demo path with test USDC so you can build habits without mainnet capital.</p>
 `.trim();
 
 export function replaceIdxSeoContent(html: string, innerHtml: string): string {

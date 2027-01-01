@@ -6,15 +6,15 @@ import "@/styles/home-faq.css";
 
 const FAQS: { question: string; answer: ReactNode }[] = [
   {
-    question: "What is IDX Exchange?",
+    question: "What is IDX Perps?",
     answer:
-      "IDX Exchange is a non-custodial perpetual futures platform. You trade crypto perps from your own wallet, with shared liquidity, cross-chain deposits, and up to 100x leverage on supported markets.",
+      "IDX Perps is a non-custodial perpetual futures platform. You trade crypto perps from your own wallet, with shared liquidity, cross-chain deposits, and up to 100x leverage on supported markets.",
   },
   {
-    question: "How does IDX Exchange fit the IDX ecosystem?",
+    question: "How does IDX Perps fit the IDX ecosystem?",
     answer: (
       <>
-        IDX Exchange is the trading product. Launchlab, Tools, and Wallet are
+        IDX Perps is the trading product. Launchlab, Tools, and Wallet are
         separate products in the same stack — launch, automate, custody, and
         trade without switching brands. See the full ecosystem on{" "}
         <a href={SITE_URL} target="_blank" rel="noopener noreferrer">
@@ -27,7 +27,7 @@ const FAQS: { question: string; answer: ReactNode }[] = [
   {
     question: "Is it non-custodial?",
     answer:
-      "Yes. IDX Exchange never holds your private keys. You approve each deposit, trade, and withdrawal in your own wallet, so you are responsible for keeping that wallet secure.",
+      "Yes. IDX Perps never holds your private keys. You approve each deposit, trade, and withdrawal in your own wallet, so you are responsible for keeping that wallet secure.",
   },
   {
     question: "How do I start trading?",

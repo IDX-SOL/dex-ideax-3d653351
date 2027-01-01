@@ -9,11 +9,10 @@ export type SeoChangeFreq =
   | "yearly"
   | "never";
 
-export const SEO_HOME_PAGE_TITLE =
-  "IDX Exchange - Decentralized Crypto Perpetual Futures (Perp) Exchange";
+export const SEO_HOME_PAGE_TITLE = "IDX Perps - Crypto Perpetual Futures";
 
 export const SITE_DESCRIPTION =
-  "Trade crypto perpetual futures on IDX Exchange, a decentralized perpetual (perp) exchange offering secure, non-custodial trading, deep liquidity, low fees, and seamless on-chain derivatives trading.";
+  "Trade crypto perpetual futures on IDX Perps, a decentralized perpetual (perp) exchange offering secure, non-custodial trading, deep liquidity, low fees, and seamless on-chain derivatives trading.";
 
 export interface SeoRouteDefinition {
   path: string;
@@ -53,7 +52,7 @@ const SITE_DESCRIPTION_FALLBACK = SITE_DESCRIPTION;
 
 export const SEO_HOME_ROUTE: SeoRouteDefinition = {
   path: "/",
-  titleSuffix: "IDX Exchange",
+  titleSuffix: "IDX Perps",
   pageTitle: SEO_HOME_PAGE_TITLE,
   description: SITE_DESCRIPTION,
   indexable: true,
@@ -66,7 +65,7 @@ export const SEO_INDEXABLE_ROUTES: SeoRouteDefinition[] = [
     path: "/futures",
     titleSuffix: "Futures",
     description:
-      "Trade crypto perpetual futures with deep liquidity, low fees, and up to 100x leverage on IDX Exchange.",
+      "Trade crypto perpetual futures with deep liquidity, low fees, and up to 100x leverage on IDX Perps.",
     indexable: true,
     changefreq: "daily",
     priority: 0.9,
@@ -75,7 +74,7 @@ export const SEO_INDEXABLE_ROUTES: SeoRouteDefinition[] = [
     path: "/markets",
     titleSuffix: "Markets",
     description:
-      "Browse perpetual futures markets, compare pairs, and open trades on IDX Exchange.",
+      "Browse perpetual futures markets, compare pairs, and open trades on IDX Perps.",
     indexable: true,
     changefreq: "daily",
     priority: 0.8,
@@ -84,7 +83,7 @@ export const SEO_INDEXABLE_ROUTES: SeoRouteDefinition[] = [
     path: "/swap",
     titleSuffix: "Bridge/Swap",
     description:
-      "Bridge and swap assets across supported chains from IDX Exchange.",
+      "Bridge and swap assets across supported chains from IDX Perps.",
     indexable: true,
     changefreq: "weekly",
     priority: 0.7,
@@ -92,7 +91,7 @@ export const SEO_INDEXABLE_ROUTES: SeoRouteDefinition[] = [
   {
     path: "/leaderboard",
     titleSuffix: "Leaderboard",
-    description: "See top traders and rankings on IDX Exchange.",
+    description: "See top traders and rankings on IDX Perps.",
     indexable: true,
     changefreq: "daily",
     priority: 0.6,
@@ -100,27 +99,27 @@ export const SEO_INDEXABLE_ROUTES: SeoRouteDefinition[] = [
   {
     path: "/points",
     titleSuffix: "Points",
-    description: "View trading points and rewards activity on IDX Exchange.",
+    description: "View trading points and rewards activity on IDX Perps.",
     indexable: true,
     changefreq: "weekly",
     priority: 0.5,
   },
   {
     path: "/fees",
-    titleSuffix: "IDX Exchange Perpetual Trading Fees",
+    titleSuffix: "IDX Perps Trading Fees",
     description:
-      "IDX Exchange perpetual trading fees: crypto perps from 1.9 bps maker and 4.9 bps taker, RWA perps from 0 bps maker and 4.9 bps taker. See the full schedule.",
+      "IDX Perps perpetual trading fees: crypto perps from 1.9 bps maker and 4.9 bps taker, RWA perps from 0 bps maker and 4.9 bps taker. See the full schedule.",
     indexable: true,
     changefreq: "weekly",
     priority: 0.9,
   },
   {
     path: "/affiliate-program",
-    titleSuffix: "IDX Exchange Affiliate Program",
+    titleSuffix: "IDX Perps Affiliate Program",
     description:
-      "Join the IDX Exchange affiliate program. Get a referral code, share it with traders, and earn commission on the trading fees from referred trades.",
+      "Join the IDX Perps affiliate program. Get a referral code, share it with traders, and earn commission on the trading fees from referred trades.",
     keywords:
-      "IDX Exchange affiliate program, crypto affiliate program, perpetual futures referral, trading fee commission, IDX referral code, crypto referral program",
+      "IDX Perps affiliate program, crypto affiliate program, perpetual futures referral, trading fee commission, IDX referral code, crypto referral program",
     indexable: true,
     changefreq: "weekly",
     priority: 0.9,
@@ -131,7 +130,7 @@ export const SEO_INDEXABLE_ROUTES: SeoRouteDefinition[] = [
     pageTitle:
       "Do Crypto Trading Bots Make Money in 2027? Bots vs AI Agents | IDX",
     description:
-      "2027 study: crypto trading bots vs AI agents on Binance, OKX, Bybit, and Bitget — grids, copy trading, and research on real profits. Practice perps on IDX Exchange.",
+      "2027 study: crypto trading bots vs AI agents on Binance, OKX, Bybit, and Bitget — grids, copy trading, and research on real profits. Practice perps on IDX Perps.",
     keywords:
       "do crypto trading bots make money, crypto trading bots 2027, AI trading agents, trading bots vs AI agents, Binance grid bot, OKX trading bots, Bybit futures grid, Bitget bot copy trading",
     ogImage:
@@ -147,7 +146,7 @@ export const SEO_INDEXABLE_ROUTES: SeoRouteDefinition[] = [
     titleSuffix: "Why Grid Bots Lose Money: Fees, Funding, and Liquidation",
     pageTitle: "Why Grid Bots Lose Money: Fees, Funding, and Liquidation | IDX",
     description:
-      "Why futures grid bots lose money: round-trip fees, 8-hour funding, and liquidation inside the range. Worked math, then practice perps on IDX Exchange.",
+      "Why futures grid bots lose money: round-trip fees, 8-hour funding, and liquidation inside the range. Worked math, then practice perps on IDX Perps.",
     keywords:
       "why grid bots lose money, futures grid liquidation, grid bot fees, funding rate grid bot, grid trading break even, perpetual grid bot losses",
     ogImage:
@@ -168,37 +167,37 @@ export const SEO_STATIC_BUILD_ROUTES: SeoRouteDefinition[] = [
     path: "/perp",
     titleSuffix: "Futures",
     description:
-      "Trade crypto perpetual futures with deep liquidity on IDX Exchange.",
+      "Trade crypto perpetual futures with deep liquidity on IDX Perps.",
   },
   {
     path: "/portfolio",
     titleSuffix: "Portfolio",
-    description: "View your IDX Exchange portfolio, positions, and balances.",
+    description: "View your IDX Perps portfolio, positions, and balances.",
   },
   {
     path: "/portfolio/positions",
     titleSuffix: "Positions",
-    description: "Manage open perpetual futures positions on IDX Exchange.",
+    description: "Manage open perpetual futures positions on IDX Perps.",
   },
   {
     path: "/portfolio/orders",
     titleSuffix: "Orders",
-    description: "Review open and historical orders on IDX Exchange.",
+    description: "Review open and historical orders on IDX Perps.",
   },
   {
     path: "/portfolio/fee",
     titleSuffix: "Fee tier",
-    description: "View your fee tier and trading volume on IDX Exchange.",
+    description: "View your fee tier and trading volume on IDX Perps.",
   },
   {
     path: "/portfolio/api-key",
     titleSuffix: "API Keys",
-    description: "Create and manage API keys for IDX Exchange.",
+    description: "Create and manage API keys for IDX Perps.",
   },
   {
     path: "/portfolio/setting",
     titleSuffix: "Settings",
-    description: "Portfolio and account settings on IDX Exchange.",
+    description: "Portfolio and account settings on IDX Perps.",
   },
 ];
 
@@ -259,7 +258,7 @@ export function resolveSeoForPath(
 
   return {
     path,
-    titleSuffix: route?.titleSuffix ?? options.brokerName ?? "IDX Exchange",
+    titleSuffix: route?.titleSuffix ?? options.brokerName ?? "IDX Perps",
     description:
       route?.description ??
       options.siteDescription ??
@@ -284,7 +283,7 @@ export function resolvePageTitle(
   brokerName: string,
 ): string {
   if (route?.pageTitle) return route.pageTitle;
-  return buildPageTitle(route?.titleSuffix ?? "IDX Exchange", brokerName);
+  return buildPageTitle(route?.titleSuffix ?? "IDX Perps", brokerName);
 }
 
 export function buildCanonicalUrl(

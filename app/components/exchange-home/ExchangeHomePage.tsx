@@ -187,7 +187,7 @@ export default function ExchangeHomePage() {
             <HeroPicture
               webp="/exchange-home/hero-bg.webp"
               png="/exchange-home/hero-bg.png"
-              alt="IDX Exchange Pro terminal showing Bitcoin and gold perps"
+              alt="IDX Perps Pro terminal showing Bitcoin and gold perps"
               className="ex-hero-bg"
               width={1024}
               height={571}
@@ -196,7 +196,7 @@ export default function ExchangeHomePage() {
             <div className="ex-wrap ex-hero-grid">
               <div>
                 <p className="ex-kicker">Perpetual futures</p>
-                <h1 className="ex-h1">IDX Exchange</h1>
+                <h1 className="ex-h1">IDX Perps</h1>
                 <p className="ex-lede">
                   Wallet-funded. You keep the keys. Lite or Pro. Demo with free
                   test USDC. Trade Bitcoin, Gold, Nvidia, and Nasdaq perps — up
@@ -223,7 +223,7 @@ export default function ExchangeHomePage() {
                       <HeroPicture
                         webp="/exchange-home/trade-desktop.webp"
                         png="/exchange-home/trade-desktop.png"
-                        alt="IDX Exchange Pro terminal on MacBook"
+                        alt="IDX Perps Pro terminal on MacBook"
                         className="ex-shot"
                         width={1024}
                         height={683}
@@ -253,7 +253,7 @@ export default function ExchangeHomePage() {
                     <HeroPicture
                       webp="/exchange-home/trade-mobile.webp"
                       png="/exchange-home/trade-mobile.png"
-                      alt="IDX Exchange on iPhone"
+                      alt="IDX Perps on iPhone"
                       className="ex-shot"
                       width={538}
                       height={1024}
@@ -266,7 +266,7 @@ export default function ExchangeHomePage() {
                     <HeroPicture
                       webp="/exchange-home/trade-ipad.webp"
                       png="/exchange-home/trade-ipad.png"
-                      alt="IDX Exchange on iPad"
+                      alt="IDX Perps on iPad"
                       className="ex-shot"
                       width={1024}
                       height={699}

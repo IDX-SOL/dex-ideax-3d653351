@@ -26,7 +26,7 @@ const IMG = "/guides/crypto-trading-bots-2027";
 const META_TITLE_SUFFIX =
   "Do Crypto Trading Bots Make Money in 2027? Bots vs AI Agents";
 const META_DESCRIPTION =
-  "2027 study: crypto trading bots vs AI agents on Binance, OKX, Bybit, and Bitget — grids, copy trading, and research on real profits. Practice perps on IDX Exchange.";
+  "2027 study: crypto trading bots vs AI agents on Binance, OKX, Bybit, and Bitget — grids, copy trading, and research on real profits. Practice perps on IDX Perps.";
 
 const MARKET_MAP = [
   {
@@ -106,14 +106,14 @@ const FAQS = [
       "Because the promise is set-and-forget profit. Public experiments and retail studies keep showing the opposite for most users: overtrading, inconsistent decisions, and large collective losses. Scams also use “AI bot” language on Telegram to demand deposits and fake withdrawal fees.",
   },
   {
-    question: "Does IDX Exchange have Binance-style grid bots?",
+    question: "Does IDX Perps have Binance-style grid bots?",
     answer:
-      "IDX Exchange is a wallet-funded perpetual futures venue. This guide explains the wider market so you can judge bots and agents honestly. Practice risk and order flow on IDX with demo USDC before using any automation elsewhere.",
+      "IDX Perps is a wallet-funded perpetual futures venue. This guide explains the wider market so you can judge bots and agents honestly. Practice risk and order flow on IDX with demo USDC before using any automation elsewhere.",
   },
   {
     question: "How should I practice before using bots?",
     answer:
-      "Learn maker vs taker fees, funding, liquidation, and position sizing on a real perp UI first. IDX Exchange offers a demo path with test USDC so you can build habits without mainnet capital.",
+      "Learn maker vs taker fees, funding, liquidation, and position sizing on a real perp UI first. IDX Perps offers a demo path with test USDC so you can build habits without mainnet capital.",
   },
 ];
 
@@ -126,11 +126,11 @@ const ARTICLE_LD = {
   datePublished: "2026-12-16",
   author: {
     "@type": "Organization",
-    name: "IDX Exchange",
+    name: "IDX Perps",
   },
   publisher: {
     "@type": "Organization",
-    name: "IDX Exchange",
+    name: "IDX Perps",
     url: "https://dex.idxsolana.io/",
   },
   mainEntityOfPage: `https://dex.idxsolana.io${GUIDE_PATH}/`,
@@ -242,7 +242,7 @@ export default function CryptoTradingBotsGuideIndex() {
                     <a href="#dex">DEX bots and AI agents</a>
                   </li>
                   <li>
-                    <a href="#idx">What to do on IDX Exchange</a>
+                    <a href="#idx">What to do on IDX Perps</a>
                   </li>
                   <li>
                     <a href="#faq">Trading bots FAQ</a>
@@ -578,7 +578,7 @@ export default function CryptoTradingBotsGuideIndex() {
         <section id="idx" className="ap-section ap-light">
           <div className="ex-wrap">
             <header className="ap-section-intro">
-              <h2 className="ap-h2">What to do on IDX Exchange</h2>
+              <h2 className="ap-h2">What to do on IDX Perps</h2>
               <p className="ap-copy">
                 Use this study to spot hype. Then build trading habits on a real
                 perp interface before you trust any bot or agent with size.
@@ -596,7 +596,7 @@ export default function CryptoTradingBotsGuideIndex() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    exchange docs
+                    IDX Perps docs
                   </a>
                   .
                 </p>
@@ -626,7 +626,7 @@ export default function CryptoTradingBotsGuideIndex() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    IDX Exchange API
+                    IDX Perps API
                   </a>
                   , then create keys in{" "}
                   <Link to={API_KEYS_URL}>Portfolio → API keys</Link>. You still

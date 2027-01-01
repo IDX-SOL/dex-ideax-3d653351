@@ -75,7 +75,7 @@ const COMMISSION_ROWS = [
 
 const FAQS = [
   {
-    question: "What is the IDX Exchange affiliate program?",
+    question: "What is the IDX Perps affiliate program?",
     answer:
       "You earn a share of trading fees from traders who use your referral code. By default that covers your direct referrals. Network share settings are optional and unlock after approval.",
   },
@@ -92,7 +92,7 @@ const FAQS = [
   {
     question: "How do traders use my code?",
     answer:
-      "Traders connect on IDX Exchange and enter your code under Enter code on the affiliate dashboard. Traders who bind a code can get fee rebates on their trades.",
+      "Traders connect on IDX Perps and enter your code under Enter code on the affiliate dashboard. Traders who bind a code can get fee rebates on their trades.",
   },
   {
     question: "How is commission calculated?",
@@ -107,7 +107,7 @@ const FAQS = [
   {
     question: "Where does the revenue come from?",
     answer:
-      "From trading fees on referred trades on IDX Exchange. A portion of those fees is allocated to the referral program.",
+      "From trading fees on referred trades on IDX Perps. A portion of those fees is allocated to the referral program.",
   },
   {
     question: "How do I get paid?",
@@ -119,7 +119,7 @@ const FAQS = [
 export default function AffiliateProgramIndex() {
   const { hash, pathname } = useLocation();
   const navigate = useNavigate();
-  const { tags, pageTitle } = usePageSEO("IDX Exchange Affiliate Program");
+  const { tags, pageTitle } = usePageSEO("IDX Perps Affiliate Program");
   const faqLd = getFaqPageStructuredData(FAQS);
 
   // Always open at the hero. Strip leftover #apply from gate/old links;
@@ -142,7 +142,7 @@ export default function AffiliateProgramIndex() {
           <div className="ex-wrap">
             <div className="ap-hero-inner">
               <p className="ap-kicker">Affiliate program</p>
-              <h1 className="ap-h1">IDX Exchange Affiliate Program</h1>
+              <h1 className="ap-h1">IDX Perps Affiliate Program</h1>
               <p className="ap-copy">
                 Share your referral code and earn ongoing commission on trading
                 fees from traders you refer — for as long as they trade with
@@ -240,7 +240,7 @@ export default function AffiliateProgramIndex() {
             <p className="ap-note">
               Traders who bind a code can get fee rebates. Network share
               settings unlock after approval. Commission is a share of{" "}
-              <Link to={FEES_URL}>IDX Exchange trading fees</Link>.
+              <Link to={FEES_URL}>IDX Perps trading fees</Link>.
             </p>
           </div>
         </section>

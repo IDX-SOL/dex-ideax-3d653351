@@ -381,7 +381,7 @@ export const useOrderlyConfig = () => {
                 />
                 <img
                   src={withBasePath("/exchange-home/logo.png")}
-                  alt="IDX Exchange"
+                  alt="IDX Perps"
                   style={{ height: "32px", width: "32px" }}
                 />
               </picture>

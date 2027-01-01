@@ -7,6 +7,14 @@ import {
   AI_FUTURES_BOT_PATH,
 } from "./constants";
 import {
+  DEFAULT_LEVERAGE,
+  MAX_LEVERAGE,
+  MIN_LEVERAGE,
+  formatLevRiskHint,
+  estimateFullIdeaSlPct,
+} from "./leverageRisk";
+import { useBotAccess } from "./useBotAccess";
+import {
   addBot,
   deleteBot,
   fetchAccount,
@@ -15,14 +23,6 @@ import {
   stopBot,
   type EngineBot,
 } from "./workerApi";
-import { useBotAccess } from "./useBotAccess";
-import {
-  DEFAULT_LEVERAGE,
-  MAX_LEVERAGE,
-  MIN_LEVERAGE,
-  formatLevRiskHint,
-  estimateFullIdeaSlPct,
-} from "./leverageRisk";
 import "./ai-futures-bot.css";
 
 function statusLabel(b: EngineBot) {
@@ -66,7 +66,9 @@ export default function BotsList() {
   }, [refresh]);
 
   const usedSymbols = new Set(bots.map((b) => b.symbol));
-  const freeMarkets = AI_FUTURES_BOT_MARKETS.filter((m) => !usedSymbols.has(m.id));
+  const freeMarkets = AI_FUTURES_BOT_MARKETS.filter(
+    (m) => !usedSymbols.has(m.id),
+  );
 
   const onAdd = async () => {
     setBusy(true);
@@ -386,7 +388,7 @@ export default function BotsList() {
             </p>
             <p className="mt-3 text-xs leading-relaxed text-[var(--afb-muted)]">
               Default {DEFAULT_LEVERAGE}×. Higher leverage is optional risk.
-              Match the worker to the exchange network (testnet / mainnet).
+              Match the worker to the IDX Perps network (testnet / mainnet).
             </p>
             <button
               type="button"

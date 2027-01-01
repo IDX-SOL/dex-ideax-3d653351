@@ -30,7 +30,7 @@ const IDX_SCHEDULE = [
 
 const BASE_TIER_CRYPTO = [
   {
-    name: "IDX Exchange",
+    name: "IDX Perps",
     maker: "1.9",
     taker: "4.9",
     source: null as string | null,
@@ -144,7 +144,7 @@ const FAQS = [
 
 export default function FeesIndex() {
   const { pathname, hash } = useLocation();
-  const { tags, pageTitle } = usePageSEO("IDX Exchange Perpetual Trading Fees");
+  const { tags, pageTitle } = usePageSEO("IDX Perps Trading Fees");
   const faqLd = getFaqPageStructuredData(FAQS);
 
   // Footer/nav to /fees keeps SPA scroll from the previous page — reset to top
@@ -170,7 +170,7 @@ export default function FeesIndex() {
           <div className="ex-wrap">
             <div className="ap-hero-inner">
               <p className="ap-kicker">Trading fees</p>
-              <h1 className="ap-h1">IDX Exchange Perpetual Trading Fees</h1>
+              <h1 className="ap-h1">IDX Perps Trading Fees</h1>
               <p className="ap-copy">
                 Crypto perpetuals start at 1.9 bps maker and 4.9 bps taker,
                 below the base tiers of Binance, OKX, and Bybit. RWA perpetuals
@@ -278,7 +278,7 @@ export default function FeesIndex() {
               <table className="fp-table">
                 <thead>
                   <tr>
-                    <th scope="col">Exchange</th>
+                    <th scope="col">Venue</th>
                     <th scope="col">Maker (bps)</th>
                     <th scope="col">Taker (bps)</th>
                     <th scope="col">Official fee page</th>

@@ -1,11 +1,11 @@
+import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Flex, cn } from "@orderly.network/ui";
-import type { ReactNode } from "react";
 import CustomLeftNav from "@/components/CustomLeftNav";
-import { MarketingMobileNav } from "@/components/marketing/MarketingMobileNav";
 import { HeaderLinkOrScanButton } from "@/components/HeaderLinkOrScanButton";
 import { HeaderNavLinks } from "@/components/HeaderNavLinks";
 import { TradingModeToggle } from "@/components/TradingModeToggle";
+import { MarketingMobileNav } from "@/components/marketing/MarketingMobileNav";
 import { FUTURES_URL } from "@/config/exchange/urls";
 import { useOrderlyBoot } from "@/contexts/OrderlyBootContext";
 import { useHeaderLayout } from "@/hooks/useHeaderLayout";
@@ -44,14 +44,14 @@ export function IdxHeaderBar({
     >
       <Flex
         itemAlign="center"
-        className={cn("oui-gap-3", "oui-min-w-0 oui-flex-1 oui-overflow-hidden")}
+        className={cn(
+          "oui-gap-3",
+          "oui-min-w-0 oui-flex-1 oui-overflow-hidden",
+        )}
       >
         {useCompactHeader ? (
           useColdHomeNav ? (
-            <MarketingMobileNav
-              navItems={navItems}
-              customMenus={customMenus}
-            />
+            <MarketingMobileNav navItems={navItems} customMenus={customMenus} />
           ) : (
             <CustomLeftNav
               menus={navItems}
@@ -62,7 +62,7 @@ export function IdxHeaderBar({
         ) : null}
         <Link
           to="/"
-          aria-label="IDX Exchange home"
+          aria-label="IDX Perps home"
           className={cn(
             "idx-header-brand oui-flex oui-items-center oui-gap-2 oui-shrink-0",
             isFuturesPage && "idx-header-brand--compact",
@@ -81,7 +81,7 @@ export function IdxHeaderBar({
               style={{ display: "block" }}
             />
           </picture>
-          <span className="idx-header-brand-title">IDX Exchange</span>
+          <span className="idx-header-brand-title">IDX Perps</span>
         </Link>
         {mainNav}
       </Flex>

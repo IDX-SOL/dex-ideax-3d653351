@@ -52,7 +52,7 @@ export function ExchangeMarketingFooter() {
                   height={28}
                 />
               </picture>
-              <p className="ex-footer-name">IDX Exchange</p>
+              <p className="ex-footer-name">IDX Perps</p>
             </Link>
             <div className="ex-footer-social" aria-label="Social links">
               <a

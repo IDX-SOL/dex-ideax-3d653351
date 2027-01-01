@@ -280,7 +280,7 @@ export function getFaqPageStructuredData(
 export function getHomeStructuredData(): Record<string, unknown> {
   const config = getSEOConfig();
   const siteUrl = config.siteUrl || "https://dex.idxsolana.io";
-  const siteName = config.siteName || "IDX Exchange";
+  const siteName = config.siteName || "IDX Perps";
 
   const origin = siteUrl.replace(/\/$/, "");
 
@@ -311,7 +311,7 @@ export function getHomeStructuredData(): Record<string, unknown> {
       },
       {
         "@type": "WebApplication",
-        name: "IDX Exchange",
+        name: "IDX Perps",
         url: siteUrl,
         applicationCategory: "FinanceApplication",
         operatingSystem: "Web",

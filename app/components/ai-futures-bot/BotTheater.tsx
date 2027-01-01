@@ -11,14 +11,26 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import IntentChart from "./IntentChart";
 import {
   AI_FUTURES_BOT_MARKETS,
   AI_FUTURES_BOT_MENU_NAME,
   AI_FUTURES_BOT_PATH,
   type AiFuturesBotMarket,
 } from "./constants";
-import IntentChart from "./IntentChart";
+import {
+  DEFAULT_LEVERAGE,
+  MAX_LEVERAGE,
+  MIN_LEVERAGE,
+  estimateFullIdeaSlPct,
+  formatLevRiskHint,
+} from "./leverageRisk";
 import { useMarketSnapshot, type Candle } from "./market";
+import {
+  DEFAULT_STRETCH_GEOMETRY,
+  type StretchGeometry,
+} from "./stretchLevels";
+import { useBotAccess } from "./useBotAccess";
 import {
   addBot,
   deleteBot,
@@ -36,18 +48,6 @@ import {
   type EngineCandle,
   type NeuralLogRow,
 } from "./workerApi";
-import { useBotAccess } from "./useBotAccess";
-import {
-  DEFAULT_LEVERAGE,
-  MAX_LEVERAGE,
-  MIN_LEVERAGE,
-  estimateFullIdeaSlPct,
-  formatLevRiskHint,
-} from "./leverageRisk";
-import {
-  DEFAULT_STRETCH_GEOMETRY,
-  type StretchGeometry,
-} from "./stretchLevels";
 import "./ai-futures-bot.css";
 
 const LOG_UI_LIMIT = 200;
@@ -95,7 +95,9 @@ function AgentNode({
   return (
     <div
       className="relative min-w-[240px] max-w-[280px] snap-center rounded-2xl border border-[var(--afb-line)] bg-[rgba(8,12,18,0.72)] px-4 py-3.5 backdrop-blur-md"
-      style={{ boxShadow: `0 0 0 1px ${accent}22, 0 12px 40px rgba(0,0,0,0.35)` }}
+      style={{
+        boxShadow: `0 0 0 1px ${accent}22, 0 12px 40px rgba(0,0,0,0.35)`,
+      }}
     >
       <div className="mb-2 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
@@ -166,8 +168,8 @@ function MarketPulse({
           <span className="text-[var(--afb-text)]">
             ${formatPrice(price, market.symbol)}
           </span>
-          <span className="mx-2 opacity-40">·</span>
-          M ${formatPrice(mean, market.symbol)}
+          <span className="mx-2 opacity-40">·</span>M $
+          {formatPrice(mean, market.symbol)}
         </p>
         {stretchAtr != null ? (
           <p className="mt-1 text-[10px] tabular-nums text-[var(--afb-muted)]">
@@ -196,9 +198,7 @@ function MarketPulse({
           </div>
           <div className="mt-1 flex justify-between text-[9px] uppercase tracking-wider text-[var(--afb-muted)]">
             <span
-              className={
-                side === "long" ? "text-[var(--afb-teal)]" : undefined
-              }
+              className={side === "long" ? "text-[var(--afb-teal)]" : undefined}
             >
               Long
             </span>
@@ -221,7 +221,8 @@ function statusFromBot(bot: EngineBot) {
   if (bot.status === "paused_kill") return "Paused";
   if (bot.status === "stopped") return "Stopped";
   if (bot.position.qty > 0) return "In position";
-  if (bot.boss_action === "ENTER" || bot.boss_action === "ADD") return "Planning";
+  if (bot.boss_action === "ENTER" || bot.boss_action === "ADD")
+    return "Planning";
   return "Waiting";
 }
 
@@ -271,7 +272,8 @@ function LogLineBody({ line }: { line: string }) {
   const text = displayLogLine(line);
   if (text.startsWith("SCAN ")) {
     const pipe = text.indexOf(" | ");
-    const thought = pipe > 0 ? text.slice(pipe + 3).trim() : text.slice(5).trim();
+    const thought =
+      pipe > 0 ? text.slice(pipe + 3).trim() : text.slice(5).trim();
     return (
       <span className="min-w-0 flex-1 break-words leading-snug">
         {thought || text}
@@ -308,9 +310,7 @@ function parsePnlHistory(rows: NeuralLogRow[]): PnlHistoryRow[] {
     const pnlMatch = line.match(/\bpnl=([+-]?\d+(?:\.\d+)?)/i);
     if (!pnlMatch) continue;
     // Prefer fill details on the EXIT line itself (new format)
-    const onExit = line.match(
-      /\b(long|short)\s+([0-9.]+)\s+@\s+([0-9.]+)/i,
-    );
+    const onExit = line.match(/\b(long|short)\s+([0-9.]+)\s+@\s+([0-9.]+)/i);
     let side: "long" | "short" | null = onExit
       ? (onExit[1].toLowerCase() as "long" | "short")
       : null;
@@ -340,9 +340,7 @@ function parsePnlHistory(rows: NeuralLogRow[]): PnlHistoryRow[] {
       for (let j = i; j < Math.min(rows.length, i + 8); j++) {
         const near = rows[j].line;
         if (j > i && isPnlExitLog(near)) break;
-        const pos = near.match(
-          /\bpos=(long|short)@([0-9.]+)(?:×|x)([0-9.]+)/i,
-        );
+        const pos = near.match(/\bpos=(long|short)@([0-9.]+)(?:×|x)([0-9.]+)/i);
         if (pos) {
           side = side ?? (pos[1].toLowerCase() as "long" | "short");
           price = price ?? Number(pos[2]);
@@ -427,9 +425,9 @@ export default function BotTheater() {
   const [online, setOnline] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [togglePhase, setTogglePhase] = useState<"starting" | "stopping" | null>(
-    null,
-  );
+  const [togglePhase, setTogglePhase] = useState<
+    "starting" | "stopping" | null
+  >(null);
   const [stopConfirmOpen, setStopConfirmOpen] = useState(false);
   const [chartOpen, setChartOpen] = useState(false);
   const [timeframe, setTimeframe] = useState<"5m" | "15m" | "1h">("15m");
@@ -578,9 +576,7 @@ export default function BotTheater() {
   };
 
   const activeSymbol =
-    bot?.symbol ||
-    allBots.find((b) => b.id === botId)?.symbol ||
-    "";
+    bot?.symbol || allBots.find((b) => b.id === botId)?.symbol || "";
 
   const market = useMemo(() => {
     const m = AI_FUTURES_BOT_MARKETS.find((x) => x.id === activeSymbol);
@@ -616,24 +612,22 @@ export default function BotTheater() {
     ? bot!.mean_m > 0
       ? bot!.mean_m
       : 0
-    : snapshot?.meanM ?? 0;
+    : (snapshot?.meanM ?? 0);
   const price = useEngineChart
     ? bot!.price > 0
       ? bot!.price
       : 0
-    : snapshot?.price ?? 0;
+    : (snapshot?.price ?? 0);
   const stretch = useEngineChart ? bot!.stretch : (snapshot?.stretch ?? 0);
-  const stretchAtr = useEngineChart
-    ? bot!.stretch_atr
-    : snapshot?.stretchAtr;
+  const stretchAtr = useEngineChart ? bot!.stretch_atr : snapshot?.stretchAtr;
   const side = useEngineChart
-    ? ((bot!.position.side as "long" | "short" | null) ||
-        (bot!.side_bias as "long" | "short" | null) ||
-        null)
-    : ((bot?.position.side as "long" | "short" | null) ||
-        bot?.side_bias ||
-        snapshot?.side ||
-        null);
+    ? (bot!.position.side as "long" | "short" | null) ||
+      (bot!.side_bias as "long" | "short" | null) ||
+      null
+    : (bot?.position.side as "long" | "short" | null) ||
+      bot?.side_bias ||
+      snapshot?.side ||
+      null;
   const chartCandles = useEngineChart ? engineCandles : snapshot?.candles;
   const chartLoading = useEngineChart && bot!.mean_m <= 0;
   const status = bot ? statusFromBot(bot) : "…";
@@ -697,23 +691,20 @@ export default function BotTheater() {
 
   // Orderly risk rate for this isolated position (mmr / margin_ratio * 100).
   const inPosition = Boolean(bot && bot.position.qty > 0);
-  const riskRatePct = inPosition
-    ? Number(bot?.position.risk_rate_pct ?? 0)
-    : 0;
-  const riskBarWidth = inPosition
-    ? Math.min(100, Math.max(0, riskRatePct))
-    : 0;
-  const riskBarColor =
-    !inPosition
-      ? "bg-white/10"
-      : riskRatePct >= 80
-        ? "bg-[var(--afb-rose)]"
-        : riskRatePct >= 40
-          ? "bg-[var(--afb-amber)]"
-          : "bg-[var(--afb-teal)]";
+  const riskRatePct = inPosition ? Number(bot?.position.risk_rate_pct ?? 0) : 0;
+  const riskBarWidth = inPosition ? Math.min(100, Math.max(0, riskRatePct)) : 0;
+  const riskBarColor = !inPosition
+    ? "bg-white/10"
+    : riskRatePct >= 80
+      ? "bg-[var(--afb-rose)]"
+      : riskRatePct >= 40
+        ? "bg-[var(--afb-amber)]"
+        : "bg-[var(--afb-teal)]";
   const riskRateLabel = !inPosition
     ? "—"
-    : `${Number(riskRatePct.toFixed(2)).toString().replace(/\.?0+$/, "")}%`;
+    : `${Number(riskRatePct.toFixed(2))
+        .toString()
+        .replace(/\.?0+$/, "")}%`;
 
   const onToggle = async () => {
     if (!bot || togglePhase) return;
@@ -847,8 +838,8 @@ export default function BotTheater() {
           </h1>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--afb-muted)]">
             Connect your wallet to view and manage bots. Running bots keep
-            trading on the server when you disconnect — reconnect anytime to
-            see status.
+            trading on the server when you disconnect — reconnect anytime to see
+            status.
           </p>
         </div>
       </div>
@@ -860,7 +851,10 @@ export default function BotTheater() {
       <div className="afb-root">
         <div className="afb-content mx-auto max-w-6xl px-4 py-16">
           <p className="text-[var(--afb-rose)]">Engine offline: {error}</p>
-          <Link to={AI_FUTURES_BOT_PATH} className="mt-4 inline-block text-[var(--afb-teal)]">
+          <Link
+            to={AI_FUTURES_BOT_PATH}
+            className="mt-4 inline-block text-[var(--afb-teal)]"
+          >
             ← Back to bots
           </Link>
         </div>
@@ -905,9 +899,7 @@ export default function BotTheater() {
                     aria-pressed={active}
                     onClick={() => onPickMarket(m.id)}
                     title={
-                      hasBot
-                        ? `Open ${m.symbol} bot`
-                        : `Add ${m.symbol} bot`
+                      hasBot ? `Open ${m.symbol} bot` : `Add ${m.symbol} bot`
                     }
                     className={`afb-display rounded-lg px-3 py-1.5 text-xs font-semibold tracking-wide transition-colors ${
                       active
@@ -1037,9 +1029,7 @@ export default function BotTheater() {
                 Available
               </p>
               <p className="afb-display text-2xl font-bold tabular-nums text-[var(--afb-text)] sm:text-3xl">
-                {availableUsdc != null
-                  ? `$${availableUsdc.toFixed(2)}`
-                  : "—"}
+                {availableUsdc != null ? `$${availableUsdc.toFixed(2)}` : "—"}
               </p>
               <p className="mt-0.5 text-xs text-[var(--afb-muted)]">
                 USDC free to trade
@@ -1597,7 +1587,7 @@ export default function BotTheater() {
                   </p>
                   <p className="mt-3 text-xs leading-relaxed text-[var(--afb-muted)]">
                     One bot per perp (max 3). Default {DEFAULT_LEVERAGE}×.
-                    Trades live on the network selected in the exchange.
+                    Trades live on the network selected in IDX Perps.
                   </p>
                   <button
                     type="button"
@@ -1633,7 +1623,9 @@ export default function BotTheater() {
                 <input
                   value={apiAccount}
                   onChange={(e) => setApiAccount(e.target.value)}
-                  placeholder={accountId || cred?.account_id || "orderly account id"}
+                  placeholder={
+                    accountId || cred?.account_id || "orderly account id"
+                  }
                   className="mt-2 w-full rounded-xl border border-[var(--afb-line)] bg-black/40 px-3 py-2 text-sm normal-case tracking-normal text-[var(--afb-text)]"
                 />
               </label>
@@ -1658,7 +1650,12 @@ export default function BotTheater() {
               </label>
               <button
                 type="button"
-                disabled={busy || !apiAccount.trim() || !apiKey.trim() || !apiSecret.trim()}
+                disabled={
+                  busy ||
+                  !apiAccount.trim() ||
+                  !apiKey.trim() ||
+                  !apiSecret.trim()
+                }
                 onClick={() => void onSaveApi()}
                 className="afb-display mt-4 w-full rounded-xl bg-[var(--afb-teal)] py-3 text-sm font-bold text-[#04120f] disabled:opacity-40"
               >

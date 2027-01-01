@@ -39,7 +39,7 @@ const DemoGraduationDialog = modal.create<DemoGraduationDialogProps>(
               <Box className="oui-flex oui-flex-col oui-gap-4">
                 <Text className="oui-text-sm oui-text-base-contrast-80 oui-leading-relaxed">
                   This DEX migrated to a new broker ID, which means all users
-                  now have new accounts. Practice trading on IDX Exchange with a
+                  now have new accounts. Practice trading on IDX Perps with a
                   demo account and free test USDC before you trade on mainnet.
                 </Text>
 

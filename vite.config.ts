@@ -7,8 +7,7 @@ import { cjsInterop } from "vite-plugin-cjs-interop";
 import { nodePolyfills } from "vite-plugin-node-polyfills";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-const DEFAULT_HTML_TITLE =
-  "IDX Exchange - Decentralized Crypto Perpetual Futures (Perp) Exchange";
+const DEFAULT_HTML_TITLE = "IDX Perps - Crypto Perpetual Futures";
 
 function loadConfigTitle(): string {
   try {

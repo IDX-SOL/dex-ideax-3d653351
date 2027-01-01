@@ -23,7 +23,7 @@ const OG_IMAGE = `https://dex.idxsolana.io${GUIDE_PATH}/binance-futures-grid-man
 const META_TITLE_SUFFIX =
   "Why Grid Bots Lose Money: Fees, Funding, and Liquidation";
 const META_DESCRIPTION =
-  "Why futures grid bots lose money: round-trip fees, 8-hour funding, and liquidation inside the range. Worked math, then practice perps on IDX Exchange.";
+  "Why futures grid bots lose money: round-trip fees, 8-hour funding, and liquidation inside the range. Worked math, then practice perps on IDX Perps.";
 
 const LEAKS = [
   {
@@ -88,10 +88,10 @@ const ARTICLE_LD = {
   description: META_DESCRIPTION,
   dateModified: "2026-12-16",
   datePublished: "2026-12-16",
-  author: { "@type": "Organization", name: "IDX Exchange" },
+  author: { "@type": "Organization", name: "IDX Perps" },
   publisher: {
     "@type": "Organization",
-    name: "IDX Exchange",
+    name: "IDX Perps",
     url: "https://dex.idxsolana.io/",
   },
   mainEntityOfPage: `https://dex.idxsolana.io${GUIDE_PATH}/`,

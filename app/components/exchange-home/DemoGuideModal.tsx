@@ -7,7 +7,7 @@ const SLIDES = [
   {
     id: "testnet",
     title: "Switch to Solana Devnet",
-    body: "Open the exchange, tap Network in the header, choose Testnet, then select Solana Devnet.",
+    body: "Open IDX Perps, tap Network in the header, choose Testnet, then select Solana Devnet.",
     type: "video" as const,
     src: withBasePath("/exchange-home/demo-guide/connect-testnet.mp4"),
   },
@@ -189,7 +189,9 @@ export default function DemoGuideModal({
             <button
               type="button"
               className="ex-demo-btn ex-demo-btn-primary"
-              onClick={() => setIndex((i) => Math.min(SLIDES.length - 1, i + 1))}
+              onClick={() =>
+                setIndex((i) => Math.min(SLIDES.length - 1, i + 1))
+              }
             >
               Next
             </button>
